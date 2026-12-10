@@ -1,0 +1,212 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 29% 97%;
+    --foreground: 217 33% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 14%;
+    --muted: 210 25% 95%;
+    --muted-foreground: 215 16% 47%;
+    --border: 214 26% 89%;
+    --input: 214 26% 86%;
+    --ring: 192 78% 38%;
+  }
+
+  .dark {
+    --background: 217 48% 8%;
+    --foreground: 210 40% 96%;
+    --card: 216 42% 12%;
+    --card-foreground: 210 40% 96%;
+    --muted: 216 32% 17%;
+    --muted-foreground: 215 20% 66%;
+    --border: 216 27% 22%;
+    --input: 216 27% 26%;
+    --ring: 198 88% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+  }
+
+  ::selection {
+    background: #38bdf8;
+    color: #0b1728;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .surface-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #ffffff 10%, #b8ecff 55%, #5eead4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.3);
+    border-radius: 999px;
+  }
+
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-white/15 bg-white/5 px-1.5 font-mono text-[10px] font-medium text-white/70;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .panel-main-shell {
+    padding-left: 0 !important;
+  }
+
+  .panel-content {
+    padding: 0 !important;
+  }
+
+  .print-onepager {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid;
+    background: #0b1728 !important;
+    color: #ffffff !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #142033 !important;
+  }
+
+  .print-report {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+
+  @page {
+    margin: 14mm;
+    size: A4;
+  }
+}
+@layer components {
+  .board-shell {
+    container-type: inline-size;
+  }
+
+  .board-glyph {
+    font-size: clamp(7px, 1.85cqw, 15px);
+    line-height: 1;
+  }
+
+  .board-premium {
+    font-size: clamp(5px, 1.05cqw, 9px);
+    line-height: 1;
+  }
+
+  .board-coord {
+    font-size: clamp(6px, 1.05cqw, 10px);
+    line-height: 1;
+  }
+
+  .board-joker-label {
+    font-size: clamp(4px, 0.78cqw, 7px);
+    line-height: 1;
+  }
+}
